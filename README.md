@@ -31,14 +31,6 @@ npm run build   # downloads the models' .wasm into models/ and builds src/offscr
 
 After changing `src/offscreen.js` or `src/lib/*`, run `npm run build` again and reload the extension.
 
-## Publishing to the Chrome Web Store
-
-```bash
-npm run package   # builds and zips only what the extension needs into dist/calmfeed-<version>.zip
-```
-
-Listing texts, permission justifications and privacy answers are in [`store/listing.md`](store/listing.md); screenshots and the promo tile are in `store/images/` (their HTML sources are in `store/src/`). Privacy policy: [`PRIVACY.md`](PRIVACY.md).
-
 ## How it works
 
 ```
@@ -72,13 +64,7 @@ shows the pill               relays messages, reads API keys     and cache; answ
 
 ## Contributing
 
-CalmFeed is a side project, built in public. Issues and pull requests are welcome, with no promise on response times.
-
-A pre-commit hook in `.githooks/` runs [gitleaks](https://github.com/gitleaks/gitleaks) on staged changes and blocks commits that contain secrets. `npm install` turns it on (`git config core.hooksPath .githooks`); it needs gitleaks installed (macOS: `brew install gitleaks`).
-
-X changes its front-end often. If tweets stop being filtered, the selectors in `src/content.js` (`findPosts`, `tweetData`) are the first place to look, and a PR there helps everyone.
-
-Pull requests go to `main` through review: every change needs an approval from the maintainer and is squash-merged. Found a security problem? See [SECURITY.md](SECURITY.md) and report it privately.
+Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Found a security problem? Report it privately, as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
