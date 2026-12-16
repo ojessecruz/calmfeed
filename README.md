@@ -78,6 +78,8 @@ A pre-commit hook in `.githooks/` runs [gitleaks](https://github.com/gitleaks/gi
 
 X changes its front-end often. If tweets stop being filtered, the selectors in `src/content.js` (`findPosts`, `tweetData`) are the first place to look, and a PR there helps everyone.
 
+Pull requests go to `main` through review: every change needs an approval from the maintainer and is squash-merged. Found a security problem? See [SECURITY.md](SECURITY.md) and report it privately.
+
 ## License
 
 The code is released under the [MIT License](LICENSE).
