@@ -31,6 +31,14 @@ npm run build   # downloads the models' .wasm into models/ and builds src/offscr
 
 After changing `src/offscreen.js` or `src/lib/*`, run `npm run build` again and reload the extension.
 
+## Publishing to the Chrome Web Store
+
+```bash
+npm run package   # builds and zips only what the extension needs into dist/calmfeed-<version>.zip
+```
+
+Listing texts, permission justifications and privacy answers are in [`store/listing.md`](store/listing.md); screenshots and the promo tile are in `store/images/` (their HTML sources are in `store/src/`). Privacy policy: [`PRIVACY.md`](PRIVACY.md).
+
 ## How it works
 
 ```
@@ -58,6 +66,7 @@ shows the pill               relays messages, reads API keys     and cache; answ
 | `src/lib/provider-meta.js` / `providers.js` | BYOK providers and calls (Anthropic SDK; the others via OpenAI-compatible chat completions) |
 | `src/lib/settings.js` | defaults, migration of older saved values, API key storage |
 | `scripts/build.mjs` | downloads the `.wasm` files and bundles the offscreen document |
+| `scripts/package.mjs` | builds and zips the extension for the Chrome Web Store |
 | `src/options.*` | interests, strictness, engine, API key, model download and tweet test |
 | `src/popup.*` | on/off switch and tab counters |
 

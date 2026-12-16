@@ -1,0 +1,23 @@
+/* Store screenshots: 1280×800, headline on the left, product on the right. */
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; }
+body {
+  display: grid;
+  grid-template-columns: 430px 1fr;
+  background: radial-gradient(1200px 700px at 85% 20%, #18181b 0%, #0b0b0c 60%);
+  color: rgba(255, 255, 255, 0.92);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.copy { padding: 0 24px 0 72px; display: flex; flex-direction: column; justify-content: center; }
+.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 36px; font-weight: 600; font-size: 15px; }
+.brand img { width: 28px; height: 28px; border-radius: 7px; }
+h1 { margin: 0 0 18px; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 650; }
+.sub { margin: 0; color: rgba(255, 255, 255, 0.55); font-size: 17px; line-height: 1.55; }
+.stage { display: flex; align-items: center; justify-content: center; padding: 40px 56px 40px 8px; }
+.window {
+  width: 100%; height: 720px; overflow: hidden; position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px;
+  background: #0b0b0c; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+.window iframe { width: 100%; height: 100%; border: 0; display: block; }

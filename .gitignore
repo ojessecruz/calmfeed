@@ -2,6 +2,7 @@
 node_modules/
 src/offscreen.bundle.js
 models/
+dist/
 
 # local / OS files
 .DS_Store

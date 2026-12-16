@@ -8,7 +8,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "prepare": "git config core.hooksPath .githooks || true"
+    "prepare": "git config core.hooksPath .githooks || true",
+    "package": "node scripts/package.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",

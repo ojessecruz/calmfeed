@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html class="cf-on">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shot.css">
+<link rel="stylesheet" href="../../src/content.css">
+<style>
+  .window { background: #000; }
+  .tabs { display: flex; border-bottom: 1px solid #2f3336; }
+  .tabs div { flex: 1; text-align: center; padding: 16px 0 14px; color: #71767b; font-weight: 500; }
+  .tabs .on { color: #e7e9ea; font-weight: 700; position: relative; }
+  .tabs .on::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 56px; height: 4px; margin-left: -28px; border-radius: 2px; background: #1d9bf0; }
+  .cell { border-bottom: 1px solid #2f3336; }
+  .tweet { display: flex; gap: 12px; padding: 14px 18px; }
+  .av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #fff; }
+  .meta { color: #71767b; }
+  .meta b { color: #e7e9ea; margin-right: 4px; }
+  .text { margin-top: 2px; color: #e7e9ea; font-size: 15px; line-height: 1.4; }
+  .acts { display: flex; gap: 52px; margin-top: 10px; color: #71767b; font-size: 13px; }
+  html.cf-on [data-cf="hidden"] > .cf-ph { border-bottom: 0; padding: 12px 18px; font-size: 14px; }
+  #cf-pill { position: absolute; bottom: 22px; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="brand"><img src="../../icons/128.png" alt="">CalmFeed</div>
+    <h1>Your X timeline, minus the noise.</h1>
+    <p class="sub">Tweets that don't match your topics fold into a thin strip. Open any of them with one click.</p>
+  </div>
+  <div class="stage"><div class="window">
+    <div class="tabs"><div class="on">For you</div><div>Following</div></div>
+
+    <div class="cell"><div class="tweet">
+      <div class="av" style="background:#7c3aed">MC</div>
+      <div><div class="meta"><b>Maya Chen</b>@mayabuilds · 2h</div>
+      <div class="text">Shipped queue retries with exponential backoff in our Laravel app today. Failed jobs dropped 80%. Here's what we changed 👇</div>
+      <div class="acts"><span>💬 24</span><span>↻ 51</span><span>♡ 318</span></div></div>
+    </div></div>
+
+    <div class="cell" data-cf="hidden"><div class="cf-ph"><span class="cf-ph-label">Hidden by CalmFeed · politics</span><button class="cf-ph-show">show</button></div><div>.</div></div>
+
+    <div class="cell"><div class="tweet">
+      <div class="av" style="background:#0e7490">LM</div>
+      <div><div class="meta"><b>Leo Martins</b>@leoships · 4h</div>
+      <div class="text">Month 3 of building in public: $1.2k MRR, 41 paying customers. Biggest lesson so far: talk to users before writing a single line of code.</div>
+      <div class="acts"><span>💬 63</span><span>↻ 112</span><span>♡ 1.4K</span></div></div>
+    </div></div>
+
+    <div class="cell" data-cf="hidden"><div class="cf-ph"><span class="cf-ph-label">Hidden by CalmFeed · sports</span><button class="cf-ph-show">show</button></div><div>.</div></div>
+    <div class="cell" data-cf="hidden"><div class="cf-ph"><span class="cf-ph-label">Hidden by CalmFeed · celebrity gossip</span><button class="cf-ph-show">show</button></div><div>.</div></div>
+
+    <div class="cell"><div class="tweet">
+      <div class="av" style="background:#b45309">AR</div>
+      <div><div class="meta"><b>Ana Ribeiro</b>@ana_on_ai · 5h</div>
+      <div class="text">Small models are underrated for classification. A 1.5B model on WebGPU now tags most of our support tickets, fully on device.</div>
+      <div class="acts"><span>💬 18</span><span>↻ 40</span><span>♡ 256</span></div></div>
+    </div></div>
+
+    <div class="cell" data-cf="hidden"><div class="cf-ph"><span class="cf-ph-label">Hidden by CalmFeed · outrage</span><button class="cf-ph-show">show</button></div><div>.</div></div>
+
+    <button id="cf-pill" data-state="on" type="button"><span class="cf-dot"></span><b>CalmFeed</b><span class="cf-info">4 hidden</span></button>
+  </div></div>
+</body>
+</html>
