@@ -1,0 +1,13 @@
+# dependencies and build output
+node_modules/
+src/offscreen.bundle.js
+models/
+
+# local / OS files
+.DS_Store
+*.log
+.env
+.env.*
+*.zip
+*.crx
+*.pem

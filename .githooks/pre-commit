@@ -1,0 +1,16 @@
+#!/bin/sh
+# Blocks commits that contain secrets (API keys, tokens, private keys).
+# Enabled by `npm install` (see "prepare" in package.json) or: git config core.hooksPath .githooks
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks is not installed, so staged files can't be checked for secrets." >&2
+  echo "            Install it (macOS: brew install gitleaks) or skip once with: git commit --no-verify" >&2
+  exit 1
+fi
+
+if ! gitleaks git --pre-commit --staged --redact --no-banner --verbose .; then
+  echo "" >&2
+  echo "pre-commit: gitleaks found what looks like a secret in the staged changes (shown redacted above)." >&2
+  echo "            Remove it, then rotate the key if it was ever real. Commit blocked." >&2
+  exit 1
+fi

@@ -1,0 +1,96 @@
+/* Everything only applies with html.cf-on (CalmFeed enabled and on /home). */
+
+html.cf-on [data-cf="pending"] > :not(.cf-ph) {
+  filter: blur(6px) grayscale(1);
+  opacity: 0.35;
+  transition: filter 0.2s, opacity 0.2s;
+}
+
+/* Collapse: hides the tweet and shows only the strip. */
+.cf-ph {
+  display: none;
+}
+html.cf-on [data-cf="hidden"] > :not(.cf-ph) {
+  display: none !important;
+}
+html.cf-on [data-cf="hidden"] > .cf-ph {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.18);
+  color: rgb(113, 118, 123);
+  font: 13px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.cf-ph-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cf-ph-show {
+  flex: none;
+  padding: 3px 10px;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.cf-ph-show:hover {
+  border-color: rgba(127, 127, 127, 0.6);
+  color: rgb(231, 233, 234);
+}
+
+/* Remove: gone entirely, no strip. */
+html.cf-on.cf-remove [data-cf="hidden"] > * {
+  display: none !important;
+}
+
+/* Floating pill */
+#cf-pill {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(16, 16, 18, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  color: rgba(255, 255, 255, 0.55);
+  font: 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+#cf-pill:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+#cf-pill b {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+}
+.cf-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+#cf-pill[data-state="on"] .cf-dot {
+  background: #4ade80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
+}
+#cf-pill[data-state="warn"] .cf-dot {
+  background: #fbbf24;
+}
+#cf-pill[data-state="warn"] .cf-info {
+  color: #fbbf24;
+}

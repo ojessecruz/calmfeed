@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CalmFeed · settings</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    main { max-width: 620px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    header { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    header img { width: 28px; height: 28px; border-radius: 7px; }
+    header h1 { font-size: 18px; }
+    header .version { font-size: 12px; color: var(--faint); }
+    header .end { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    #saved { font-size: 12px; color: var(--faint); opacity: 0; transition: opacity .2s; }
+    #saved.show { opacity: 1; }
+    #enabled-label { font-size: 12px; color: var(--muted); min-width: 22px; text-align: right; }
+    .lead { margin: 0 0 8px 40px; }
+
+    .section { margin: 32px 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
+    .card { border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.015); }
+    .card > div { padding: 16px 18px; }
+    .card > div + div { border-top: 1px solid var(--line); }
+    h2 { font-size: 13px; margin-bottom: 2px; }
+    .hint { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+    .hint:last-child { margin-bottom: 0; }
+    .hint a { color: var(--text); }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .row > div:first-child { min-width: 0; }
+
+    /* Engine status */
+    .status { display: flex; align-items: flex-start; gap: 10px; }
+    .status .dot { margin-top: 6px; flex: none; }
+    .status-text { flex: 1; min-width: 0; }
+    progress { width: 100%; height: 4px; margin-top: 12px; appearance: none; border: 0; border-radius: 2px; background: rgba(255,255,255,.08); }
+    progress::-webkit-progress-bar { background: transparent; }
+    progress::-webkit-progress-value { background: var(--text); border-radius: 2px; }
+
+    .field + .field { margin-top: 18px; }
+    .key-row { display: flex; gap: 8px; }
+    .key-row input { flex: 1; }
+    .safety { margin: 10px 0 0; padding: 8px 10px; border: 1px solid rgba(251,191,36,.25); border-radius: 8px; background: rgba(251,191,36,.06); color: rgba(251,191,36,.9); }
+
+    /* Tag input */
+    .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 40px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); cursor: text; transition: border-color .12s; }
+    .chips:focus-within { border-color: var(--line-strong); }
+    .chip { display: inline-flex; align-items: center; gap: 2px; padding: 3px 4px 3px 9px; border-radius: 6px; background: rgba(255,255,255,.08); font-size: 12px; line-height: 18px; }
+    .chips.avoid .chip { background: rgba(248,113,113,.1); color: #fca5a5; }
+    .chip-x { padding: 0 5px; border: 0; border-radius: 4px; background: transparent; color: inherit; opacity: .55; font-size: 14px; line-height: 18px; }
+    .chip-x:hover { opacity: 1; background: rgba(255,255,255,.1); }
+    .chips input { flex: 1; min-width: 140px; padding: 4px 2px; border: 0; background: transparent; color: var(--text); font: inherit; outline: none; }
+    .chips input::placeholder { color: var(--faint); }
+
+    /* Test */
+    .actions { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+    #test-result { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+    #test-result:empty { display: none; }
+    .verdict { padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .verdict.keep { background: rgba(74,222,128,.12); color: var(--ok); }
+    .verdict.hide { background: rgba(248,113,113,.12); color: var(--bad); }
+
+    footer { margin-top: 28px; font-size: 12px; }
+    footer p { margin: 0; }
+    .signature { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .signature a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line-strong); transition: color .12s, border-color .12s; }
+    .signature a:hover { color: var(--text); border-color: var(--text); }
+    .signature .sep { opacity: .6; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../icons/128.png" alt="">
+    <h1>CalmFeed</h1>
+    <span class="version" id="version"></span>
+    <div class="end">
+      <span id="saved">Saved</span>
+      <span id="enabled-label"></span>
+      <label class="switch" title="Turn CalmFeed on/off"><input type="checkbox" id="enabled"><span></span></label>
+    </div>
+  </header>
+  <p class="lead muted">Your X timeline, only with what you care about.</p>
+
+  <!-- ───────── Filter ───────── -->
+  <div class="section">Filter</div>
+  <div class="card">
+    <div>
+      <h2>Show me</h2>
+      <p class="hint">Topics you follow X for. Press Enter or comma to add. The more specific, the better.</p>
+      <div class="chips" id="interests" data-placeholder="e.g. Laravel, applied AI, indie hacking"><input type="text" aria-label="Add a topic you want to see" spellcheck="false"></div>
+    </div>
+    <div>
+      <h2>Never show</h2>
+      <p class="hint">Hidden on every strictness level.</p>
+      <div class="chips avoid" id="avoid" data-placeholder="e.g. politics, sports"><input type="text" aria-label="Add a topic you never want to see" spellcheck="false"></div>
+    </div>
+    <div>
+      <div class="row">
+        <h2>Strictness</h2>
+        <div class="segmented">
+          <label><input type="radio" name="strictness" value="light"><span>Light</span></label>
+          <label><input type="radio" name="strictness" value="balanced"><span>Balanced</span></label>
+          <label><input type="radio" name="strictness" value="strict"><span>Strict</span></label>
+        </div>
+      </div>
+      <p class="hint" id="strictness-hint" style="margin-top:8px"></p>
+    </div>
+  </div>
+
+  <!-- ───────── AI engine ───────── -->
+  <div class="section">AI engine</div>
+  <div class="card">
+    <div>
+      <div class="segmented block">
+        <label><input type="radio" name="engine" value="local"><span>On this computer</span></label>
+        <label><input type="radio" name="engine" value="api"><span>Your API key</span></label>
+      </div>
+      <p class="hint" id="engine-hint" style="margin-top:10px"></p>
+    </div>
+
+    <div>
+      <div class="status">
+        <span class="dot" id="model-dot"></span>
+        <div class="status-text">
+          <h2 id="model-label">Checking the model…</h2>
+          <p class="hint" id="model-hint"></p>
+        </div>
+        <button class="primary" id="download" hidden>Download model</button>
+      </div>
+      <progress id="progress" max="1" value="0" hidden></progress>
+    </div>
+
+    <div id="model-choice" hidden>
+      <div class="row">
+        <div>
+          <h2>Model</h2>
+          <p class="hint">Accurate makes fewer mistakes, but downloads ~2 GB and is about 2x slower.</p>
+        </div>
+        <div class="segmented">
+          <label><input type="radio" name="webllmModel" value="fast"><span>Fast · 1 GB</span></label>
+          <label><input type="radio" name="webllmModel" value="accurate"><span>Accurate · 2 GB</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div id="api-fields" hidden>
+      <div class="field">
+        <div class="row">
+          <h2>Provider</h2>
+          <div class="segmented">
+            <label><input type="radio" name="apiProvider" value="anthropic"><span>Anthropic</span></label>
+            <label><input type="radio" name="apiProvider" value="gemini"><span>Gemini</span></label>
+            <label><input type="radio" name="apiProvider" value="openai"><span>OpenAI</span></label>
+            <label><input type="radio" name="apiProvider" value="openrouter"><span>OpenRouter</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <h2>API key</h2>
+        <p class="hint">Stays in this browser (never synced) and goes straight to the provider. <a id="key-link" target="_blank" rel="noopener">Get a key ↗</a></p>
+        <div class="key-row">
+          <input type="password" id="apiKey" spellcheck="false" autocomplete="off" aria-label="API key">
+          <button id="save-key">Save</button>
+          <button id="remove-key" hidden>Remove</button>
+        </div>
+        <p class="hint" id="key-status" style="margin:8px 0 0"></p>
+        <p class="hint safety" id="key-safety"></p>
+      </div>
+      <div class="field">
+        <h2>Model</h2>
+        <p class="hint">Leave empty for the provider's default. Small models are enough for classifying.</p>
+        <input type="text" id="apiModel" list="api-models" spellcheck="false" autocomplete="off" aria-label="Model">
+        <datalist id="api-models"></datalist>
+      </div>
+      <div class="field">
+        <div class="row">
+          <div>
+            <h2>Remember the key</h2>
+            <p class="hint">When off, the key lives only in memory and is gone when the browser closes: nothing goes to disk or backups.</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="rememberKey"><span></span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────── Display ───────── -->
+  <div class="section">Display</div>
+  <div class="card">
+    <div class="row">
+      <div>
+        <h2>Hidden tweets</h2>
+        <p class="hint">Collapse leaves a thin strip with the topic and a “show” button.</p>
+      </div>
+      <div class="segmented">
+        <label><input type="radio" name="mode" value="collapse"><span>Collapse</span></label>
+        <label><input type="radio" name="mode" value="remove"><span>Remove</span></label>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <h2>Hide ads</h2>
+        <p class="hint">Promoted posts are hidden while CalmFeed is on.</p>
+      </div>
+      <label class="switch"><input type="checkbox" id="hideAds"><span></span></label>
+    </div>
+  </div>
+
+  <!-- ───────── Try it ───────── -->
+  <div class="section">Try it</div>
+  <div class="card">
+    <div>
+      <p class="hint">Paste a tweet to see what CalmFeed would do with it.</p>
+      <textarea id="test-text" rows="3" placeholder="We won the derby last night!!! What a game ⚽🔥"></textarea>
+      <div class="actions">
+        <button id="test">Classify</button>
+        <span class="faint" style="font-size:12px"><kbd>⌘</kbd> <kbd>Enter</kbd></span>
+      </div>
+      <div id="test-result" class="muted"></div>
+    </div>
+  </div>
+
+  <footer class="faint">
+    <p>CalmFeed only filters the main timeline (<code>x.com/home</code>). Profiles, searches and opened tweets stay as they are.</p>
+    <div class="signature">
+      <span>Made by <a href="https://x.com/jessecruz" target="_blank" rel="noopener">Jessé Cruz</a>, built in public</span>
+      <span class="sep">·</span>
+      <span>Open source, MIT</span>
+    </div>
+  </footer>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>
