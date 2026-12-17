@@ -15,6 +15,7 @@ const files = [
   'manifest.json',
   'LICENSE',
   ...readdirSync(join(root, 'icons')).map((f) => `icons/${f}`),
+  ...readdirSync(join(root, '_locales')).map((lang) => `_locales/${lang}/messages.json`),
   ...readdirSync(join(root, 'models')).filter((f) => f.endsWith('.wasm')).map((f) => `models/${f}`),
   // src/offscreen.js is only the bundle's source: offscreen.html loads offscreen.bundle.js.
   ...readdirSync(join(root, 'src'), { recursive: true })

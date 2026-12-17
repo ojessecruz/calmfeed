@@ -1,0 +1,392 @@
+{
+  "extDescription": {
+    "message": "Filtre a timeline do X pelos seus interesses com IA: no seu computador (Gemini Nano ou WebGPU) ou com a sua chave de API."
+  },
+  "defaultAvoid": {
+    "message": "política, futebol, fofoca de famosos, indignação, memes, sorteios"
+  },
+  "toggleTitle": {
+    "message": "Ligar/desligar o CalmFeed"
+  },
+  "checkingModel": {
+    "message": "Verificando o modelo…"
+  },
+  "inThisTab": {
+    "message": "Nesta aba"
+  },
+  "statHidden": {
+    "message": "escondidos"
+  },
+  "statAnalyzed": {
+    "message": "analisados"
+  },
+  "popupEmptyBefore": {
+    "message": "Abra sua timeline em"
+  },
+  "popupEmptyAfter": {
+    "message": "para filtrar."
+  },
+  "popupSettings": {
+    "message": "Interesses e ajustes"
+  },
+  "openSettingsSuffix": {
+    "message": "$1 · abrir ajustes"
+  },
+  "whyNotChrome": {
+    "message": "Seu navegador não tem o Gemini Nano, então o CalmFeed usa um modelo próprio."
+  },
+  "whyBroken": {
+    "message": "O Gemini Nano falhou neste navegador, então o CalmFeed usa um modelo próprio."
+  },
+  "readyTitle": {
+    "message": "$1 pronto"
+  },
+  "apiReadyHint": {
+    "message": "Usa a sua chave. Os tweets vão para a API do provedor ($1) para serem classificados, em lotes de até 10."
+  },
+  "apiMissingTitle": {
+    "message": "Falta a chave de API"
+  },
+  "apiMissingHint": {
+    "message": "Escolha um provedor e cole sua chave abaixo."
+  },
+  "modelGeneric": {
+    "message": "Modelo"
+  },
+  "nanoReadyHint": {
+    "message": "A IA que já vem no Chrome. Nenhum tweet sai do seu computador."
+  },
+  "webllmReadyHint": {
+    "message": "Roda na sua GPU via WebGPU. Nenhum tweet sai do seu computador."
+  },
+  "notDownloadedTitle": {
+    "message": "$1 ainda não foi baixado"
+  },
+  "nanoDownloadHint": {
+    "message": "Download único, feito pelo Chrome. Precisa de 22 GB livres."
+  },
+  "webllmDownloadHint": {
+    "message": "Download único de $1, guardado no navegador."
+  },
+  "downloadModel": {
+    "message": "Baixar modelo"
+  },
+  "downloadingTitle": {
+    "message": "Baixando $1…"
+  },
+  "downloadingHint": {
+    "message": "Pode fechar esta aba: o download continua."
+  },
+  "loadingTitle": {
+    "message": "Carregando $1…"
+  },
+  "loadingHint": {
+    "message": "Levando o modelo para a GPU."
+  },
+  "unavailableTitle": {
+    "message": "Este navegador não roda IA local"
+  },
+  "unavailableHint": {
+    "message": "Precisa de WebGPU: Chrome, Dia, Arc ou Brave atualizados. Ou use sua própria chave de API."
+  },
+  "modelErrorTitle": {
+    "message": "Erro no modelo"
+  },
+  "tryAgain": {
+    "message": "Tentar de novo"
+  },
+  "keyNotKept": {
+    "message": "A chave não fica guardada entre sessões do navegador: cole de novo nos ajustes."
+  },
+  "hostNotGranted": {
+    "message": "O acesso a $1 não foi liberado. Salve a chave de novo."
+  },
+  "hiddenBy": {
+    "message": "Escondido pelo CalmFeed"
+  },
+  "show": {
+    "message": "mostrar"
+  },
+  "topicAd": {
+    "message": "anúncio"
+  },
+  "pillOff": {
+    "message": "desligado"
+  },
+  "pillOn": {
+    "message": "ligado"
+  },
+  "pillHidden": {
+    "message": "$1 escondidos"
+  },
+  "pillTitleModel": {
+    "message": "Clique para abrir os ajustes do modelo"
+  },
+  "pillTitleToggle": {
+    "message": "Clique para ligar/desligar"
+  },
+  "pillDownloadModel": {
+    "message": "baixar modelo ↗"
+  },
+  "pillDownloading": {
+    "message": "baixando modelo…"
+  },
+  "pillUnavailable": {
+    "message": "IA indisponível aqui"
+  },
+  "pillModelError": {
+    "message": "a IA não carregou ↗"
+  },
+  "pillNeedsKey": {
+    "message": "configurar chave ↗"
+  },
+  "pillBadKey": {
+    "message": "chave recusada ↗"
+  },
+  "pillModelUnavailable": {
+    "message": "modelo indisponível"
+  },
+  "saved": {
+    "message": "Salvo"
+  },
+  "on": {
+    "message": "Ligado"
+  },
+  "off": {
+    "message": "Desligado"
+  },
+  "lead": {
+    "message": "Sua timeline do X só com o que importa pra você."
+  },
+  "secFilter": {
+    "message": "Filtro"
+  },
+  "showMe": {
+    "message": "Mostrar"
+  },
+  "showMeHint": {
+    "message": "Os assuntos pelos quais você usa o X. Enter ou vírgula para adicionar. Quanto mais específico, melhor."
+  },
+  "showMePlaceholder": {
+    "message": "ex.: Laravel, IA aplicada, indie hacking"
+  },
+  "showMeAria": {
+    "message": "Adicionar um assunto que você quer ver"
+  },
+  "neverShow": {
+    "message": "Nunca mostrar"
+  },
+  "neverShowHint": {
+    "message": "Escondido em qualquer nível de rigor."
+  },
+  "neverShowPlaceholder": {
+    "message": "ex.: política, futebol"
+  },
+  "neverShowAria": {
+    "message": "Adicionar um assunto que você nunca quer ver"
+  },
+  "strictness": {
+    "message": "Rigor"
+  },
+  "light": {
+    "message": "Leve"
+  },
+  "balanced": {
+    "message": "Equilibrado"
+  },
+  "strict": {
+    "message": "Estrito"
+  },
+  "hintLight": {
+    "message": "Esconde só o que está na lista “Nunca mostrar”."
+  },
+  "hintBalanced": {
+    "message": "Mantém o que tem valor profissional ou tem a ver com seus assuntos, mesmo de longe."
+  },
+  "hintStrict": {
+    "message": "Mantém só o que é diretamente sobre seus assuntos. A timeline fica curta."
+  },
+  "chipAdd": {
+    "message": "Adicionar…"
+  },
+  "chipRemove": {
+    "message": "Remover $1"
+  },
+  "secEngine": {
+    "message": "Motor de IA"
+  },
+  "engineLocal": {
+    "message": "Neste computador"
+  },
+  "engineApi": {
+    "message": "Sua chave de API"
+  },
+  "hintEngineLocal": {
+    "message": "Grátis e privado: nada sai do seu computador. Precisa baixar o modelo uma vez."
+  },
+  "hintEngineApi": {
+    "message": "Mais preciso, sem download. Os tweets vão para o provedor que você escolher; custa centavos por mês."
+  },
+  "modelChoiceHint": {
+    "message": "O Preciso erra menos, mas baixa ~2 GB e é umas 2x mais lento."
+  },
+  "fastModel": {
+    "message": "Rápido · 1 GB"
+  },
+  "accurateModel": {
+    "message": "Preciso · 2 GB"
+  },
+  "provider": {
+    "message": "Provedor"
+  },
+  "apiKey": {
+    "message": "Chave de API"
+  },
+  "apiKeyHint": {
+    "message": "Fica neste navegador (nunca é sincronizada) e vai direto para o provedor."
+  },
+  "getKey": {
+    "message": "Criar uma chave ↗"
+  },
+  "save": {
+    "message": "Salvar"
+  },
+  "replace": {
+    "message": "Trocar"
+  },
+  "remove": {
+    "message": "Remover"
+  },
+  "pasteKey": {
+    "message": "Cole sua chave"
+  },
+  "noKey": {
+    "message": "Nenhuma chave de $1 salva."
+  },
+  "keySession": {
+    "message": "Chave só desta sessão: …$1 (some quando o navegador fechar)"
+  },
+  "keySaved": {
+    "message": "Chave salva neste navegador: …$1"
+  },
+  "noAccess": {
+    "message": "Sem acesso a $1, o CalmFeed não consegue chamar a API."
+  },
+  "recommended": {
+    "message": "Recomendado: $1"
+  },
+  "safety_anthropic": {
+    "message": "crie uma chave só para o CalmFeed, num workspace com limite de gasto mensal no Console."
+  },
+  "safety_gemini": {
+    "message": "use uma chave de um projeto sem faturamento ativado: no plano gratuito ela não gera cobranças."
+  },
+  "safety_openai": {
+    "message": "crie a chave num projeto só para o CalmFeed, com um orçamento mensal baixo."
+  },
+  "safety_openrouter": {
+    "message": "crie uma chave só para o CalmFeed com limite de crédito (o OpenRouter aceita limite por chave)."
+  },
+  "apiModelHint": {
+    "message": "Deixe vazio para usar o padrão do provedor. Modelos pequenos bastam para classificar."
+  },
+  "rememberKey": {
+    "message": "Lembrar a chave"
+  },
+  "rememberKeyHint": {
+    "message": "Desligado, a chave fica só na memória e some quando o navegador fecha: nada vai para o disco nem para backups."
+  },
+  "downloadFailed": {
+    "message": "O download falhou: $1"
+  },
+  "secDisplay": {
+    "message": "Exibição"
+  },
+  "hiddenTweets": {
+    "message": "Tweets escondidos"
+  },
+  "hiddenTweetsHint": {
+    "message": "Recolher deixa uma faixa fina com o assunto e um botão “mostrar”."
+  },
+  "collapse": {
+    "message": "Recolher"
+  },
+  "hideAds": {
+    "message": "Esconder anúncios"
+  },
+  "hideAdsHint": {
+    "message": "Posts promovidos ficam escondidos enquanto o CalmFeed está ligado."
+  },
+  "secTry": {
+    "message": "Teste"
+  },
+  "tryHint": {
+    "message": "Cole um tweet para ver o que o CalmFeed faria com ele."
+  },
+  "tryPlaceholder": {
+    "message": "Ganhamos o clássico ontem!!! Que jogo ⚽🔥"
+  },
+  "classify": {
+    "message": "Classificar"
+  },
+  "thinking": {
+    "message": "Pensando…"
+  },
+  "verdictShows": {
+    "message": "Aparece"
+  },
+  "verdictHidden": {
+    "message": "Escondido"
+  },
+  "noTopic": {
+    "message": "sem assunto"
+  },
+  "whyLine": {
+    "message": "assunto: $1 · na lista “nunca mostrar”: $2 · nos seus assuntos: $3 · profissional: $4"
+  },
+  "none": {
+    "message": "nenhum"
+  },
+  "yes": {
+    "message": "sim"
+  },
+  "no": {
+    "message": "não"
+  },
+  "errorPrefix": {
+    "message": "Erro: $1"
+  },
+  "noResponse": {
+    "message": "sem resposta"
+  },
+  "err_model_bad_key": {
+    "message": "O provedor recusou a chave de API."
+  },
+  "err_api_rate_limit": {
+    "message": "O limite de uso do provedor foi atingido. Tente de novo daqui a pouco."
+  },
+  "err_model_needs_key": {
+    "message": "Falta a chave de API."
+  },
+  "err_offscreen_no_response": {
+    "message": "O motor de IA não respondeu."
+  },
+  "err_model_unavailable": {
+    "message": "O WebGPU não está disponível neste navegador."
+  },
+  "footerNote": {
+    "message": "O CalmFeed só filtra a timeline principal (x.com/home). Perfis, buscas e tweets abertos ficam como estão."
+  },
+  "madeByBefore": {
+    "message": "Feito por"
+  },
+  "madeByAfter": {
+    "message": ", construído em público"
+  },
+  "openSource": {
+    "message": "Código aberto, MIT"
+  },
+  "rateIt": {
+    "message": "Avalie na Chrome Web Store"
+  }
+}

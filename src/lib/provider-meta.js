@@ -1,5 +1,6 @@
 // Providers for the "Your API key" mode (BYOK).
 // Data only: used by the options page, the service worker and the offscreen document.
+// Each provider's key-safety advice is in _locales (safety_<id>).
 // OpenAI, Gemini and OpenRouter share one format (OpenAI-compatible chat completions);
 // Anthropic goes through its official SDK.
 export const PROVIDERS = {
@@ -10,7 +11,6 @@ export const PROVIDERS = {
     origin: 'https://api.anthropic.com/*',
     keyUrl: 'https://platform.claude.com/settings/keys',
     keyPrefix: 'sk-ant-',
-    safety: 'create a key just for CalmFeed, in a workspace with a monthly spend limit in the Console.',
   },
   gemini: {
     label: 'Gemini',
@@ -19,7 +19,6 @@ export const PROVIDERS = {
     origin: 'https://generativelanguage.googleapis.com/*',
     keyUrl: 'https://aistudio.google.com/apikey',
     baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai',
-    safety: 'use a key from a project without billing enabled: on the free tier it can\'t generate charges.',
   },
   openai: {
     label: 'OpenAI',
@@ -30,7 +29,6 @@ export const PROVIDERS = {
     baseURL: 'https://api.openai.com/v1',
     extra: { reasoning_effort: 'none' }, // simple classification: no reasoning, faster
     keyPrefix: 'sk-',
-    safety: 'create the key in a project just for CalmFeed, with a low monthly budget.',
   },
   openrouter: {
     label: 'OpenRouter',
@@ -42,7 +40,6 @@ export const PROVIDERS = {
     // Only route to providers of the model that support structured outputs.
     extra: { provider: { require_parameters: true } },
     keyPrefix: 'sk-or-',
-    safety: 'create a key just for CalmFeed with a credit limit (OpenRouter supports per-key limits).',
   },
 };
 

@@ -1,5 +1,6 @@
 // AI engine status, asked from the offscreen document (through the service worker),
 // and the text the popup and the options page show for each state.
+import { t } from './i18n.js';
 
 export async function engineStatus() {
   try {
@@ -13,21 +14,18 @@ export async function engineStatus() {
 }
 
 const WHY_WEBLLM = {
-  'not-chrome': "Your browser doesn't have Gemini Nano, so CalmFeed uses its own model.",
-  broken: 'Gemini Nano failed in this browser, so CalmFeed uses its own model.',
+  'not-chrome': 'whyNotChrome',
+  broken: 'whyBroken',
 };
+const why = (s) => (WHY_WEBLLM[s.nanoSkipped] ? t(WHY_WEBLLM[s.nanoSkipped]) : '');
 
 export function describe(s) {
   if (s.engine === 'api') {
     return s.state === 'ready'
-      ? {
-          dot: 'ok',
-          title: `${s.label} ready`,
-          hint: `Uses your key. Tweets are sent to the ${s.providerLabel} API to be classified, in batches of up to 10.`,
-        }
-      : { dot: 'warn', title: 'API key missing', hint: s.detail ?? 'Pick a provider and paste your key below.' };
+      ? { dot: 'ok', title: t('readyTitle', s.label), hint: t('apiReadyHint', s.providerLabel) }
+      : { dot: 'warn', title: t('apiMissingTitle'), hint: s.detail ?? t('apiMissingHint') };
   }
-  const label = s.label ?? 'Model';
+  const label = s.label ?? t('modelGeneric');
   const nano = s.engine === 'nano';
   const pct = s.progress ? ` ${Math.round(s.progress * 100)}%` : '';
 
@@ -35,31 +33,23 @@ export function describe(s) {
     case 'ready':
       return {
         dot: 'ok',
-        title: `${label} ready`,
-        hint: nano
-          ? "Chrome's built-in AI. No tweet leaves your computer."
-          : `Runs on your GPU via WebGPU. No tweet leaves your computer. ${WHY_WEBLLM[s.nanoSkipped] ?? ''}`.trim(),
+        title: t('readyTitle', label),
+        hint: nano ? t('nanoReadyHint') : `${t('webllmReadyHint')} ${why(s)}`.trim(),
       };
     case 'downloadable':
       return {
         dot: 'warn',
-        title: `${label} not downloaded yet`,
-        hint: nano
-          ? 'One-time download handled by Chrome. Needs 22 GB of free space.'
-          : `One-time download of ${s.size ?? '~1 GB'}, stored in the browser. ${WHY_WEBLLM[s.nanoSkipped] ?? ''}`.trim(),
-        action: 'Download model',
+        title: t('notDownloadedTitle', label),
+        hint: nano ? t('nanoDownloadHint') : `${t('webllmDownloadHint', s.size ?? '~1 GB')} ${why(s)}`.trim(),
+        action: t('downloadModel'),
       };
     case 'downloading':
-      return { dot: 'warn', title: `Downloading ${label}…${pct}`, hint: 'You can close this tab: the download keeps going.' };
+      return { dot: 'warn', title: t('downloadingTitle', label) + pct, hint: t('downloadingHint') };
     case 'loading':
-      return { dot: 'warn', title: `Loading ${label}…${pct}`, hint: 'Moving the model onto the GPU.' };
+      return { dot: 'warn', title: t('loadingTitle', label) + pct, hint: t('loadingHint') };
     case 'unavailable':
-      return {
-        dot: 'bad',
-        title: "This browser can't run local AI",
-        hint: s.detail ?? 'Needs WebGPU: an up-to-date Chrome, Dia, Arc or Brave. Or use your own API key.',
-      };
+      return { dot: 'bad', title: t('unavailableTitle'), hint: s.detail ?? t('unavailableHint') };
     default:
-      return { dot: 'bad', title: 'Model error', hint: s.detail ?? '', action: s.engine === 'webllm' ? 'Try again' : null };
+      return { dot: 'bad', title: t('modelErrorTitle'), hint: s.detail ?? '', action: s.engine === 'webllm' ? t('tryAgain') : null };
   }
 }

@@ -50,6 +50,39 @@ CalmFeed is an independent project and is not affiliated with or endorsed by X C
 **Official URL / Homepage:** https://github.com/ojessecruz/calmfeed
 **Support URL:** https://github.com/ojessecruz/calmfeed/issues
 
+## Portuguese (Brazil) listing
+
+In the Store listing tab, add the language **Português (Brasil)** and paste this description. The short summary comes from `_locales/pt_BR/messages.json`.
+
+**Description (pt-BR):**
+
+```
+O CalmFeed deixa a sua timeline do X só com o que você foi lá ver.
+
+Diga os assuntos que quer ver (por exemplo: Laravel, IA aplicada, indie hacking) e os que nunca quer ver (política, futebol, indignação). Enquanto você rola, uma IA lê cada tweet e esconde o que não tem a ver. Os tweets escondidos viram uma faixa fina com o assunto e um botão "mostrar", então nada se perde.
+
+PRIVADO POR PADRÃO
+A IA roda no seu computador. No Google Chrome, usa o Gemini Nano, o modelo que já vem no navegador. Em outros navegadores baseados no Chromium (Dia, Arc, Brave…), roda um modelo Qwen 2.5 na sua GPU via WebGPU, com um download único de cerca de 1 GB. Nenhum tweet sai da sua máquina.
+
+OU USE SUA PRÓPRIA CHAVE
+Quer mais precisão e nenhum download? Cole uma chave de API da Anthropic, Google Gemini, OpenAI ou OpenRouter. Os tweets vão direto do seu navegador para o provedor escolhido, em lotes de até 10, o que custa centavos por mês. A chave fica no seu navegador, nunca é sincronizada e pode ficar só na memória, se você preferir.
+
+RECURSOS
+• Listas "Mostrar" e "Nunca mostrar"
+• Três níveis de rigor: Leve, Equilibrado e Estrito
+• Recolher os tweets escondidos ou removê-los de vez
+• Esconder posts promovidos
+• Contador flutuante na timeline, que desliga com um clique
+• Caixa de teste para ver como qualquer tweet seria classificado
+• Se algo der errado, os tweets continuam aparecendo
+
+O CalmFeed só age na timeline principal (x.com/home). Perfis, buscas e tweets abertos ficam como estão. Sem servidores, sem analytics, sem rastreamento.
+
+Código aberto (MIT): https://github.com/ojessecruz/calmfeed
+
+O CalmFeed é um projeto independente, sem ligação com a X Corp.
+```
+
 ## Privacy tab
 
 **Single purpose:**

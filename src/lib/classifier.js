@@ -38,13 +38,17 @@ export function buildSchema(s) {
   };
 }
 
+// Topics are shown on the timeline ("Hidden by CalmFeed · politics"), so they follow the
+// browser's language. Gemini Nano only outputs the languages in LANG: it stays in English.
+export const topicLanguage = (s) => (/^pt/i.test(s.uiLanguage ?? '') ? 'Brazilian Portuguese' : 'English');
+
 export function systemPrompt(s) {
   const avoid = splitList(s.avoid);
   const interests = splitList(s.interests);
   return [
     'You classify tweets from a Twitter/X timeline. Tweets can be in any language.',
     'Reply only with JSON, with these fields in this order:',
-    '- "topic": the real-world subject of the tweet, 1 to 3 words in English, lowercase.',
+    `- "topic": the real-world subject of the tweet, 1 to 3 words in ${topicLanguage(s)}, lowercase.`,
     '  Think about who and what is mentioned: names of clubs, athletes and coaches mean a sport;',
     '  names of politicians, parties or government mean politics; names of tools or languages mean technology.',
     `- "avoid_match": the item of the AVOID list that matches the topic, or "${NONE}".`,
@@ -60,7 +64,7 @@ export function systemPrompt(s) {
 
 // Key of whatever changes the classification. Strictness is left out: it only changes the decision.
 export function settingsKey(s) {
-  return JSON.stringify([splitList(s.interests), splitList(s.avoid)]);
+  return JSON.stringify([splitList(s.interests), splitList(s.avoid), topicLanguage(s)]);
 }
 
 const clip = (s, n) => (s.length > n ? s.slice(0, n) + '…' : s);
@@ -181,7 +185,7 @@ export async function nanoCreateBase(settings) {
     try {
       const session = await LanguageModel.create({
         ...(await options()),
-        initialPrompts: [{ role: 'system', content: systemPrompt(settings) }],
+        initialPrompts: [{ role: 'system', content: systemPrompt({ ...settings, uiLanguage: 'en' }) }],
       });
       working = i;
       return session;

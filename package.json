@@ -1,7 +1,7 @@
 {
   "name": "calmfeed",
   "private": true,
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Filter your X timeline down to your interests with AI: on-device or with your own API key.",
   "license": "MIT",
   "author": "Jessé Cruz",

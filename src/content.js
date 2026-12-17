@@ -6,6 +6,7 @@
   const MODEL_RETRY_MS = 20_000;
   const ERROR_RETRY_MS = 3_000;
   const MAX_FAILURES = 2; // per tweet; after that it just shows
+  const t = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String)) || key;
 
   let settings = { ...DEFAULTS };
   let model = 'ok'; // ok | model-downloadable | model-downloading | model-unavailable | model-unsupported
@@ -103,11 +104,13 @@
     if (!ph) {
       ph = document.createElement('div');
       ph.className = 'cf-ph';
-      ph.innerHTML = '<span class="cf-ph-label"></span><button type="button" class="cf-ph-show">show</button>';
+      ph.innerHTML = '<span class="cf-ph-label"></span><button type="button" class="cf-ph-show"></button>';
+      ph.querySelector('.cf-ph-show').textContent = t('show');
       cell.prepend(ph);
     }
     ph.dataset.id = info.id ?? '';
-    ph.querySelector('.cf-ph-label').textContent = info.topic ? `Hidden by CalmFeed · ${info.topic}` : 'Hidden by CalmFeed';
+    const topic = info.topic === 'ad' ? t('topicAd') : info.topic;
+    ph.querySelector('.cf-ph-label').textContent = topic ? `${t('hiddenBy')} · ${topic}` : t('hiddenBy');
   }
 
   function applyVerdict(cell, id) {
@@ -241,23 +244,23 @@
     const needsModel = settings.enabled && model !== 'ok';
     pill.dataset.state = !settings.enabled ? 'off' : needsModel ? 'warn' : 'on';
     pill.querySelector('.cf-info').textContent = !settings.enabled
-      ? 'off'
+      ? t('pillOff')
       : needsModel
-        ? MODEL_LABELS[model] ?? 'model unavailable'
+        ? t(MODEL_LABELS[model] ?? 'pillModelUnavailable')
         : stats.analyzed
-          ? `${stats.hidden} hidden`
-          : 'on';
-    pill.title = needsModel ? 'Click to open the model settings' : 'Click to turn on/off';
+          ? t('pillHidden', stats.hidden)
+          : t('pillOn');
+    pill.title = t(needsModel ? 'pillTitleModel' : 'pillTitleToggle');
   }
 
   const MODEL_LABELS = {
-    'model-downloadable': 'download model ↗',
-    'model-downloading': 'downloading model…',
-    'model-unavailable': 'AI unavailable here',
-    'model-unsupported': 'AI unavailable here',
-    'model-error': "AI didn't load ↗",
-    'model-needs-key': 'set up API key ↗',
-    'model-bad-key': 'API key rejected ↗',
+    'model-downloadable': 'pillDownloadModel',
+    'model-downloading': 'pillDownloading',
+    'model-unavailable': 'pillUnavailable',
+    'model-unsupported': 'pillUnavailable',
+    'model-error': 'pillModelError',
+    'model-needs-key': 'pillNeedsKey',
+    'model-bad-key': 'pillBadKey',
   };
 
   function onPillClick() {

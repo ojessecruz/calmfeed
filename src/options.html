@@ -74,33 +74,33 @@
     <h1>CalmFeed</h1>
     <span class="version" id="version"></span>
     <div class="end">
-      <span id="saved">Saved</span>
+      <span id="saved" data-i18n="saved">Saved</span>
       <span id="enabled-label"></span>
-      <label class="switch" title="Turn CalmFeed on/off"><input type="checkbox" id="enabled"><span></span></label>
+      <label class="switch" data-i18n-title="toggleTitle"><input type="checkbox" id="enabled"><span></span></label>
     </div>
   </header>
-  <p class="lead muted">Your X timeline, only with what you care about.</p>
+  <p class="lead muted" data-i18n="lead">Your X timeline, only with what you care about.</p>
 
   <!-- ───────── Filter ───────── -->
-  <div class="section" id="filter">Filter</div>
+  <div class="section" id="filter" data-i18n="secFilter">Filter</div>
   <div class="card">
     <div>
-      <h2>Show me</h2>
-      <p class="hint">Topics you follow X for. Press Enter or comma to add. The more specific, the better.</p>
-      <div class="chips" id="interests" data-placeholder="e.g. Laravel, applied AI, indie hacking"><input type="text" aria-label="Add a topic you want to see" spellcheck="false"></div>
+      <h2 data-i18n="showMe">Show me</h2>
+      <p class="hint" data-i18n="showMeHint">Topics you follow X for. Press Enter or comma to add. The more specific, the better.</p>
+      <div class="chips" id="interests" data-i18n-chips="showMePlaceholder"><input type="text" data-i18n-aria="showMeAria" spellcheck="false"></div>
     </div>
     <div>
-      <h2>Never show</h2>
-      <p class="hint">Hidden on every strictness level.</p>
-      <div class="chips avoid" id="avoid" data-placeholder="e.g. politics, sports"><input type="text" aria-label="Add a topic you never want to see" spellcheck="false"></div>
+      <h2 data-i18n="neverShow">Never show</h2>
+      <p class="hint" data-i18n="neverShowHint">Hidden on every strictness level.</p>
+      <div class="chips avoid" id="avoid" data-i18n-chips="neverShowPlaceholder"><input type="text" data-i18n-aria="neverShowAria" spellcheck="false"></div>
     </div>
     <div>
       <div class="row">
-        <h2>Strictness</h2>
+        <h2 data-i18n="strictness">Strictness</h2>
         <div class="segmented">
-          <label><input type="radio" name="strictness" value="light"><span>Light</span></label>
-          <label><input type="radio" name="strictness" value="balanced"><span>Balanced</span></label>
-          <label><input type="radio" name="strictness" value="strict"><span>Strict</span></label>
+          <label><input type="radio" name="strictness" value="light"><span data-i18n="light">Light</span></label>
+          <label><input type="radio" name="strictness" value="balanced"><span data-i18n="balanced">Balanced</span></label>
+          <label><input type="radio" name="strictness" value="strict"><span data-i18n="strict">Strict</span></label>
         </div>
       </div>
       <p class="hint" id="strictness-hint" style="margin-top:8px"></p>
@@ -108,12 +108,12 @@
   </div>
 
   <!-- ───────── AI engine ───────── -->
-  <div class="section" id="engine">AI engine</div>
+  <div class="section" id="engine" data-i18n="secEngine">AI engine</div>
   <div class="card">
     <div>
       <div class="segmented block">
-        <label><input type="radio" name="engine" value="local"><span>On this computer</span></label>
-        <label><input type="radio" name="engine" value="api"><span>Your API key</span></label>
+        <label><input type="radio" name="engine" value="local"><span data-i18n="engineLocal">On this computer</span></label>
+        <label><input type="radio" name="engine" value="api"><span data-i18n="engineApi">Your API key</span></label>
       </div>
       <p class="hint" id="engine-hint" style="margin-top:10px"></p>
     </div>
@@ -122,10 +122,10 @@
       <div class="status">
         <span class="dot" id="model-dot"></span>
         <div class="status-text">
-          <h2 id="model-label">Checking the model…</h2>
+          <h2 id="model-label" data-i18n="checkingModel">Checking the model…</h2>
           <p class="hint" id="model-hint"></p>
         </div>
-        <button class="primary" id="download" hidden>Download model</button>
+        <button class="primary" id="download" hidden data-i18n="downloadModel">Download model</button>
       </div>
       <progress id="progress" max="1" value="0" hidden></progress>
     </div>
@@ -133,12 +133,12 @@
     <div id="model-choice" hidden>
       <div class="row">
         <div>
-          <h2>Model</h2>
-          <p class="hint">Accurate makes fewer mistakes, but downloads ~2 GB and is about 2x slower.</p>
+          <h2 data-i18n="modelGeneric">Model</h2>
+          <p class="hint" data-i18n="modelChoiceHint">Accurate makes fewer mistakes, but downloads ~2 GB and is about 2x slower.</p>
         </div>
         <div class="segmented">
-          <label><input type="radio" name="webllmModel" value="fast"><span>Fast · 1 GB</span></label>
-          <label><input type="radio" name="webllmModel" value="accurate"><span>Accurate · 2 GB</span></label>
+          <label><input type="radio" name="webllmModel" value="fast"><span data-i18n="fastModel">Fast · 1 GB</span></label>
+          <label><input type="radio" name="webllmModel" value="accurate"><span data-i18n="accurateModel">Accurate · 2 GB</span></label>
         </div>
       </div>
     </div>
@@ -146,7 +146,7 @@
     <div id="api-fields" hidden>
       <div class="field">
         <div class="row">
-          <h2>Provider</h2>
+          <h2 data-i18n="provider">Provider</h2>
           <div class="segmented">
             <label><input type="radio" name="apiProvider" value="anthropic"><span>Anthropic</span></label>
             <label><input type="radio" name="apiProvider" value="gemini"><span>Gemini</span></label>
@@ -156,27 +156,27 @@
         </div>
       </div>
       <div class="field">
-        <h2>API key</h2>
-        <p class="hint">Stays in this browser (never synced) and goes straight to the provider. <a id="key-link" target="_blank" rel="noopener">Get a key ↗</a></p>
+        <h2 data-i18n="apiKey">API key</h2>
+        <p class="hint"><span data-i18n="apiKeyHint">Stays in this browser (never synced) and goes straight to the provider.</span> <a id="key-link" target="_blank" rel="noopener" data-i18n="getKey">Get a key ↗</a></p>
         <div class="key-row">
-          <input type="password" id="apiKey" spellcheck="false" autocomplete="off" aria-label="API key">
-          <button id="save-key">Save</button>
-          <button id="remove-key" hidden>Remove</button>
+          <input type="password" id="apiKey" spellcheck="false" autocomplete="off" data-i18n-aria="apiKey">
+          <button id="save-key" data-i18n="save">Save</button>
+          <button id="remove-key" hidden data-i18n="remove">Remove</button>
         </div>
         <p class="hint" id="key-status" style="margin:8px 0 0"></p>
         <p class="hint safety" id="key-safety"></p>
       </div>
       <div class="field">
-        <h2>Model</h2>
-        <p class="hint">Leave empty for the provider's default. Small models are enough for classifying.</p>
-        <input type="text" id="apiModel" list="api-models" spellcheck="false" autocomplete="off" aria-label="Model">
+        <h2 data-i18n="modelGeneric">Model</h2>
+        <p class="hint" data-i18n="apiModelHint">Leave empty for the provider's default. Small models are enough for classifying.</p>
+        <input type="text" id="apiModel" list="api-models" spellcheck="false" autocomplete="off" data-i18n-aria="modelGeneric">
         <datalist id="api-models"></datalist>
       </div>
       <div class="field">
         <div class="row">
           <div>
-            <h2>Remember the key</h2>
-            <p class="hint">When off, the key lives only in memory and is gone when the browser closes: nothing goes to disk or backups.</p>
+            <h2 data-i18n="rememberKey">Remember the key</h2>
+            <p class="hint" data-i18n="rememberKeyHint">When off, the key lives only in memory and is gone when the browser closes: nothing goes to disk or backups.</p>
           </div>
           <label class="switch"><input type="checkbox" id="rememberKey"><span></span></label>
         </div>
@@ -185,35 +185,35 @@
   </div>
 
   <!-- ───────── Display ───────── -->
-  <div class="section" id="display">Display</div>
+  <div class="section" id="display" data-i18n="secDisplay">Display</div>
   <div class="card">
     <div class="row">
       <div>
-        <h2>Hidden tweets</h2>
-        <p class="hint">Collapse leaves a thin strip with the topic and a “show” button.</p>
+        <h2 data-i18n="hiddenTweets">Hidden tweets</h2>
+        <p class="hint" data-i18n="hiddenTweetsHint">Collapse leaves a thin strip with the topic and a “show” button.</p>
       </div>
       <div class="segmented">
-        <label><input type="radio" name="mode" value="collapse"><span>Collapse</span></label>
-        <label><input type="radio" name="mode" value="remove"><span>Remove</span></label>
+        <label><input type="radio" name="mode" value="collapse"><span data-i18n="collapse">Collapse</span></label>
+        <label><input type="radio" name="mode" value="remove"><span data-i18n="remove">Remove</span></label>
       </div>
     </div>
     <div class="row">
       <div>
-        <h2>Hide ads</h2>
-        <p class="hint">Promoted posts are hidden while CalmFeed is on.</p>
+        <h2 data-i18n="hideAds">Hide ads</h2>
+        <p class="hint" data-i18n="hideAdsHint">Promoted posts are hidden while CalmFeed is on.</p>
       </div>
       <label class="switch"><input type="checkbox" id="hideAds"><span></span></label>
     </div>
   </div>
 
   <!-- ───────── Try it ───────── -->
-  <div class="section" id="try">Try it</div>
+  <div class="section" id="try" data-i18n="secTry">Try it</div>
   <div class="card">
     <div>
-      <p class="hint">Paste a tweet to see what CalmFeed would do with it.</p>
-      <textarea id="test-text" rows="3" placeholder="We won the derby last night!!! What a game ⚽🔥"></textarea>
+      <p class="hint" data-i18n="tryHint">Paste a tweet to see what CalmFeed would do with it.</p>
+      <textarea id="test-text" rows="3" data-i18n-placeholder="tryPlaceholder" placeholder="We won the derby last night!!! What a game ⚽🔥"></textarea>
       <div class="actions">
-        <button id="test">Classify</button>
+        <button id="test" data-i18n="classify">Classify</button>
         <span class="faint" style="font-size:12px"><kbd>⌘</kbd> <kbd>Enter</kbd></span>
       </div>
       <div id="test-result" class="muted"></div>
@@ -221,13 +221,13 @@
   </div>
 
   <footer class="faint">
-    <p>CalmFeed only filters the main timeline (<code>x.com/home</code>). Profiles, searches and opened tweets stay as they are.</p>
+    <p data-i18n="footerNote">CalmFeed only filters the main timeline (x.com/home). Profiles, searches and opened tweets stay as they are.</p>
     <div class="signature">
-      <span>Made by <a href="https://x.com/jessecruz" target="_blank" rel="noopener">Jessé Cruz</a>, built in public</span>
+      <span><span data-i18n="madeByBefore">Made by</span> <a href="https://x.com/jessecruz" target="_blank" rel="noopener">Jessé Cruz</a><span data-i18n="madeByAfter">, built in public</span></span>
       <span class="sep">·</span>
-      <a href="https://github.com/ojessecruz/calmfeed" target="_blank" rel="noopener">Open source, MIT</a>
+      <a href="https://github.com/ojessecruz/calmfeed" target="_blank" rel="noopener" data-i18n="openSource">Open source, MIT</a>
       <span class="sep">·</span>
-      <a href="https://chromewebstore.google.com/detail/calmfeed/mblbngioopopflbdkpeokcpokaekpach/reviews" target="_blank" rel="noopener">Rate it on the Chrome Web Store</a>
+      <a href="https://chromewebstore.google.com/detail/calmfeed/mblbngioopopflbdkpeokcpokaekpach/reviews" target="_blank" rel="noopener" data-i18n="rateIt">Rate it on the Chrome Web Store</a>
     </div>
   </footer>
 </main>

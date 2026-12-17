@@ -1,5 +1,6 @@
 import { getApiKey, getSettings, migrateSettings } from './lib/settings.js';
 import { apiLabelOf, provider } from './lib/provider-meta.js';
+import { t } from './lib/i18n.js';
 
 // Local AI doesn't run in workers, so it lives in an offscreen document.
 // The service worker makes sure it exists, relays messages and handles what the
@@ -14,6 +15,14 @@ for (const area of ['local', 'session']) {
     console.warn(`[CalmFeed] could not restrict storage.${area}:`, e?.message),
   );
 }
+// New install: start the "Never show" list in the browser's language, so the examples
+// match the language the model answers topics in.
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  if (reason !== 'install') return;
+  const { avoid } = await chrome.storage.sync.get('avoid');
+  if (avoid === undefined) await chrome.storage.sync.set({ avoid: t('defaultAvoid') });
+});
+
 // Settings saved by the Portuguese versions (strictness "bruto", model "rapido"...).
 migrateSettings().catch((e) => console.warn('[CalmFeed] settings migration failed:', e?.message));
 
@@ -40,11 +49,11 @@ async function apiStatus(settings) {
   const p = provider(settings.apiProvider);
   const base = { engine: 'api', label: apiLabelOf(settings), providerLabel: p.label };
   if (!(await getApiKey(settings.apiProvider))) {
-    const detail = settings.rememberKey ? undefined : "The key isn't kept between browser sessions: paste it again in the options.";
+    const detail = settings.rememberKey ? undefined : t('keyNotKept');
     return { ...base, state: 'needs-key', detail };
   }
   if (!(await chrome.permissions.contains({ origins: [p.origin] }))) {
-    return { ...base, state: 'needs-key', detail: `Access to ${new URL(p.origin.replace('/*', '')).host} hasn't been granted. Save the key again.` };
+    return { ...base, state: 'needs-key', detail: t('hostNotGranted', new URL(p.origin.replace('/*', '')).host) };
   }
   return { ...base, state: 'ready' };
 }
@@ -69,7 +78,8 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 
   (async () => {
     if (RELAY.has(msg.type)) {
-      const settings = await getSettings();
+      // The offscreen document has no chrome.i18n: tell it the language topics should be in.
+      const settings = { ...(await getSettings()), uiLanguage: chrome.i18n.getUILanguage() };
       if (settings.engine === 'api') {
         if (msg.type === 'status') return apiStatus(settings);
         if (msg.type === 'classify' && (await apiStatus(settings)).state !== 'ready') return { error: 'model-needs-key' };

@@ -2,22 +2,16 @@ import { getApiKey, getSettings, keyLocation, removeApiKey, saveApiKey } from '.
 import { PROVIDERS, provider } from './lib/provider-meta.js';
 import { LANG, splitList } from './lib/classifier.js';
 import { describe, engineStatus } from './lib/engine-status.js';
+import { localize, t } from './lib/i18n.js';
 
 const $ = (id) => document.getElementById(id);
+localize();
 
 // Version loaded by the browser (not the one on disk): shows whether the extension was reloaded.
 $('version').textContent = `v${chrome.runtime.getManifest().version}`;
 
-const STRICTNESS_HINTS = {
-  light: 'Hides only what is on the “Never show” list.',
-  balanced: 'Keeps what has professional value or relates to your topics, even loosely.',
-  strict: 'Keeps only what is directly about your topics. The timeline gets short.',
-};
-
-const ENGINE_HINTS = {
-  local: 'Free and private: nothing leaves your computer. Needs a one-time model download.',
-  api: 'More accurate, no download. Tweets are sent to the provider you pick; costs cents per month.',
-};
+const STRICTNESS_HINTS = { light: t('hintLight'), balanced: t('hintBalanced'), strict: t('hintStrict') };
+const ENGINE_HINTS = { local: t('hintEngineLocal'), api: t('hintEngineApi') };
 
 let settings = await getSettings();
 
@@ -52,7 +46,7 @@ function bindRadios(name, onChange) {
 
 function renderEnabled() {
   $('enabled').checked = settings.enabled;
-  $('enabled-label').textContent = settings.enabled ? 'On' : 'Off';
+  $('enabled-label').textContent = t(settings.enabled ? 'on' : 'off');
 }
 $('enabled').addEventListener('change', (e) => {
   save({ enabled: e.target.checked });
@@ -86,7 +80,7 @@ function chipInput(root, key) {
       remove.type = 'button';
       remove.className = 'chip-x';
       remove.textContent = '×';
-      remove.setAttribute('aria-label', `Remove ${item}`);
+      remove.setAttribute('aria-label', t('chipRemove', item));
       remove.addEventListener('click', () => {
         items = items.filter((i) => i !== item);
         render();
@@ -96,7 +90,7 @@ function chipInput(root, key) {
       chip.append(remove);
       root.insertBefore(chip, input);
     }
-    input.placeholder = items.length ? 'Add…' : root.dataset.placeholder;
+    input.placeholder = items.length ? t('chipAdd') : root.dataset.placeholder;
   }
 
   function addFrom(text) {
@@ -159,12 +153,10 @@ async function renderKeyStatus() {
   const key = await getApiKey(settings.apiProvider);
   const where = await keyLocation(settings.apiProvider);
   $('remove-key').hidden = !key;
-  $('save-key').textContent = key ? 'Replace' : 'Save';
+  $('save-key').textContent = t(key ? 'replace' : 'save');
   $('key-status').textContent = !key
-    ? `No ${provider(settings.apiProvider).label} key saved.`
-    : where === 'session'
-      ? `Key for this session only: …${key.slice(-4)} (gone when the browser closes)`
-      : `Key saved in this browser: …${key.slice(-4)}`;
+    ? t('noKey', provider(settings.apiProvider).label)
+    : t(where === 'session' ? 'keySession' : 'keySaved', key.slice(-4));
 }
 
 // Tells the x.com script the key changed, without passing the key.
@@ -180,8 +172,8 @@ function renderEngine() {
   $('apiModel').placeholder = p.defaultModel;
   $('api-models').replaceChildren(...p.models.map((m) => Object.assign(document.createElement('option'), { value: m })));
   $('key-link').href = p.keyUrl;
-  $('apiKey').placeholder = p.keyPrefix ? `${p.keyPrefix}…` : 'Paste your key';
-  $('key-safety').textContent = `Recommended: ${p.safety}`;
+  $('apiKey').placeholder = p.keyPrefix ? `${p.keyPrefix}…` : t('pasteKey');
+  $('key-safety').textContent = t('recommended', t(`safety_${settings.apiProvider}`));
   $('rememberKey').checked = settings.rememberKey;
   renderKeyStatus();
 }
@@ -215,7 +207,7 @@ async function saveKey() {
   // Permission for the API domain is requested here, still inside the click.
   const granted = await chrome.permissions.request({ origins: [p.origin] });
   if (!granted) {
-    $('key-status').textContent = `Without access to ${new URL(p.origin.replace('/*', '')).host}, CalmFeed can't call the API.`;
+    $('key-status').textContent = t('noAccess', new URL(p.origin.replace('/*', '')).host);
     return;
   }
   await saveApiKey(settings.apiProvider, key, settings.rememberKey);
@@ -305,7 +297,7 @@ $('download').addEventListener('click', async () => {
       await chrome.runtime.sendMessage({ target: 'sw', type: 'prepare' });
     }
   } catch (e) {
-    $('model-hint').textContent = `Download failed: ${e.message}`;
+    $('model-hint').textContent = t('downloadFailed', e.message);
   } finally {
     $('download').disabled = false;
     refreshModel();
@@ -317,13 +309,20 @@ setInterval(refreshModel, 2000);
 
 // ---------- try it ----------
 
+// Known error codes get a translated message; anything else shows the technical detail.
+function errorText(r) {
+  if (!r) return t('noResponse');
+  const known = chrome.i18n.getMessage(`err_${r.error.replace(/-/g, '_')}`);
+  return known || r.detail || r.error;
+}
+
 async function runTest() {
   const text = $('test-text').value.trim();
   if (!text) return $('test-text').focus();
   if ($('test').disabled) return;
 
   const out = $('test-result');
-  out.textContent = 'Thinking…';
+  out.textContent = t('thinking');
   $('test').disabled = true;
   try {
     // Make sure the test uses what's typed right now, even if not confirmed with Enter.
@@ -336,23 +335,23 @@ async function runTest() {
       tweet: { id: `test-${Date.now()}`, text },
     });
     const ms = Math.round(performance.now() - started);
-    if (!r || r.error) throw new Error(r?.detail ?? r?.error ?? 'no response');
+    if (!r || r.error) throw new Error(errorText(r));
 
     out.replaceChildren();
     const badge = document.createElement('span');
     badge.className = `verdict ${r.relevant ? 'keep' : 'hide'}`;
-    badge.textContent = r.relevant ? 'Shows' : 'Hidden';
+    badge.textContent = t(r.relevant ? 'verdictShows' : 'verdictHidden');
     const detail = document.createElement('span');
-    detail.textContent = `${r.topic || 'no topic'} · ${ms} ms · ${r.model ?? r.engine}`;
+    detail.textContent = `${r.topic || t('noTopic')} · ${ms} ms · ${r.model ?? r.engine}`;
     // What the model answered, to explain the decision.
     const why = document.createElement('div');
     why.className = 'faint';
     why.style.cssText = 'flex-basis:100%;font-size:12px';
     const c = r.raw ?? {};
-    why.textContent = `topic: ${c.topic || '–'} · never-show match: ${c.avoid ?? 'none'} · topic match: ${c.interest ?? 'none'} · professional: ${c.professional ? 'yes' : 'no'}`;
+    why.textContent = t('whyLine', c.topic || '–', c.avoid ?? t('none'), c.interest ?? t('none'), t(c.professional ? 'yes' : 'no'));
     out.append(badge, detail, why);
   } catch (e) {
-    out.textContent = `Error: ${e.message}`;
+    out.textContent = t('errorPrefix', e.message);
   } finally {
     $('test').disabled = current.state !== 'ready';
   }

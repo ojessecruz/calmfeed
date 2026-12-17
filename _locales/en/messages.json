@@ -1,0 +1,392 @@
+{
+  "extDescription": {
+    "message": "Filter your X timeline down to your interests with AI: on-device (Gemini Nano or WebGPU) or with your own API key."
+  },
+  "defaultAvoid": {
+    "message": "politics, sports, celebrity gossip, outrage, memes, giveaways"
+  },
+  "toggleTitle": {
+    "message": "Turn CalmFeed on/off"
+  },
+  "checkingModel": {
+    "message": "Checking the model…"
+  },
+  "inThisTab": {
+    "message": "In this tab"
+  },
+  "statHidden": {
+    "message": "hidden"
+  },
+  "statAnalyzed": {
+    "message": "analyzed"
+  },
+  "popupEmptyBefore": {
+    "message": "Open your timeline at"
+  },
+  "popupEmptyAfter": {
+    "message": "to filter it."
+  },
+  "popupSettings": {
+    "message": "Interests and settings"
+  },
+  "openSettingsSuffix": {
+    "message": "$1 · open settings"
+  },
+  "whyNotChrome": {
+    "message": "Your browser doesn't have Gemini Nano, so CalmFeed uses its own model."
+  },
+  "whyBroken": {
+    "message": "Gemini Nano failed in this browser, so CalmFeed uses its own model."
+  },
+  "readyTitle": {
+    "message": "$1 ready"
+  },
+  "apiReadyHint": {
+    "message": "Uses your key. Tweets are sent to the $1 API to be classified, in batches of up to 10."
+  },
+  "apiMissingTitle": {
+    "message": "API key missing"
+  },
+  "apiMissingHint": {
+    "message": "Pick a provider and paste your key below."
+  },
+  "modelGeneric": {
+    "message": "Model"
+  },
+  "nanoReadyHint": {
+    "message": "Chrome's built-in AI. No tweet leaves your computer."
+  },
+  "webllmReadyHint": {
+    "message": "Runs on your GPU via WebGPU. No tweet leaves your computer."
+  },
+  "notDownloadedTitle": {
+    "message": "$1 not downloaded yet"
+  },
+  "nanoDownloadHint": {
+    "message": "One-time download handled by Chrome. Needs 22 GB of free space."
+  },
+  "webllmDownloadHint": {
+    "message": "One-time download of $1, stored in the browser."
+  },
+  "downloadModel": {
+    "message": "Download model"
+  },
+  "downloadingTitle": {
+    "message": "Downloading $1…"
+  },
+  "downloadingHint": {
+    "message": "You can close this tab: the download keeps going."
+  },
+  "loadingTitle": {
+    "message": "Loading $1…"
+  },
+  "loadingHint": {
+    "message": "Moving the model onto the GPU."
+  },
+  "unavailableTitle": {
+    "message": "This browser can't run local AI"
+  },
+  "unavailableHint": {
+    "message": "Needs WebGPU: an up-to-date Chrome, Dia, Arc or Brave. Or use your own API key."
+  },
+  "modelErrorTitle": {
+    "message": "Model error"
+  },
+  "tryAgain": {
+    "message": "Try again"
+  },
+  "keyNotKept": {
+    "message": "The key isn't kept between browser sessions: paste it again in the settings."
+  },
+  "hostNotGranted": {
+    "message": "Access to $1 hasn't been granted. Save the key again."
+  },
+  "hiddenBy": {
+    "message": "Hidden by CalmFeed"
+  },
+  "show": {
+    "message": "show"
+  },
+  "topicAd": {
+    "message": "ad"
+  },
+  "pillOff": {
+    "message": "off"
+  },
+  "pillOn": {
+    "message": "on"
+  },
+  "pillHidden": {
+    "message": "$1 hidden"
+  },
+  "pillTitleModel": {
+    "message": "Click to open the model settings"
+  },
+  "pillTitleToggle": {
+    "message": "Click to turn on/off"
+  },
+  "pillDownloadModel": {
+    "message": "download model ↗"
+  },
+  "pillDownloading": {
+    "message": "downloading model…"
+  },
+  "pillUnavailable": {
+    "message": "AI unavailable here"
+  },
+  "pillModelError": {
+    "message": "AI didn't load ↗"
+  },
+  "pillNeedsKey": {
+    "message": "set up API key ↗"
+  },
+  "pillBadKey": {
+    "message": "API key rejected ↗"
+  },
+  "pillModelUnavailable": {
+    "message": "model unavailable"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "on": {
+    "message": "On"
+  },
+  "off": {
+    "message": "Off"
+  },
+  "lead": {
+    "message": "Your X timeline, only with what you care about."
+  },
+  "secFilter": {
+    "message": "Filter"
+  },
+  "showMe": {
+    "message": "Show me"
+  },
+  "showMeHint": {
+    "message": "Topics you follow X for. Press Enter or comma to add. The more specific, the better."
+  },
+  "showMePlaceholder": {
+    "message": "e.g. Laravel, applied AI, indie hacking"
+  },
+  "showMeAria": {
+    "message": "Add a topic you want to see"
+  },
+  "neverShow": {
+    "message": "Never show"
+  },
+  "neverShowHint": {
+    "message": "Hidden on every strictness level."
+  },
+  "neverShowPlaceholder": {
+    "message": "e.g. politics, sports"
+  },
+  "neverShowAria": {
+    "message": "Add a topic you never want to see"
+  },
+  "strictness": {
+    "message": "Strictness"
+  },
+  "light": {
+    "message": "Light"
+  },
+  "balanced": {
+    "message": "Balanced"
+  },
+  "strict": {
+    "message": "Strict"
+  },
+  "hintLight": {
+    "message": "Hides only what is on the “Never show” list."
+  },
+  "hintBalanced": {
+    "message": "Keeps what has professional value or relates to your topics, even loosely."
+  },
+  "hintStrict": {
+    "message": "Keeps only what is directly about your topics. The timeline gets short."
+  },
+  "chipAdd": {
+    "message": "Add…"
+  },
+  "chipRemove": {
+    "message": "Remove $1"
+  },
+  "secEngine": {
+    "message": "AI engine"
+  },
+  "engineLocal": {
+    "message": "On this computer"
+  },
+  "engineApi": {
+    "message": "Your API key"
+  },
+  "hintEngineLocal": {
+    "message": "Free and private: nothing leaves your computer. Needs a one-time model download."
+  },
+  "hintEngineApi": {
+    "message": "More accurate, no download. Tweets are sent to the provider you pick; costs cents per month."
+  },
+  "modelChoiceHint": {
+    "message": "Accurate makes fewer mistakes, but downloads ~2 GB and is about 2x slower."
+  },
+  "fastModel": {
+    "message": "Fast · 1 GB"
+  },
+  "accurateModel": {
+    "message": "Accurate · 2 GB"
+  },
+  "provider": {
+    "message": "Provider"
+  },
+  "apiKey": {
+    "message": "API key"
+  },
+  "apiKeyHint": {
+    "message": "Stays in this browser (never synced) and goes straight to the provider."
+  },
+  "getKey": {
+    "message": "Get a key ↗"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "replace": {
+    "message": "Replace"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "pasteKey": {
+    "message": "Paste your key"
+  },
+  "noKey": {
+    "message": "No $1 key saved."
+  },
+  "keySession": {
+    "message": "Key for this session only: …$1 (gone when the browser closes)"
+  },
+  "keySaved": {
+    "message": "Key saved in this browser: …$1"
+  },
+  "noAccess": {
+    "message": "Without access to $1, CalmFeed can't call the API."
+  },
+  "recommended": {
+    "message": "Recommended: $1"
+  },
+  "safety_anthropic": {
+    "message": "create a key just for CalmFeed, in a workspace with a monthly spend limit in the Console."
+  },
+  "safety_gemini": {
+    "message": "use a key from a project without billing enabled: on the free tier it can't generate charges."
+  },
+  "safety_openai": {
+    "message": "create the key in a project just for CalmFeed, with a low monthly budget."
+  },
+  "safety_openrouter": {
+    "message": "create a key just for CalmFeed with a credit limit (OpenRouter supports per-key limits)."
+  },
+  "apiModelHint": {
+    "message": "Leave empty for the provider's default. Small models are enough for classifying."
+  },
+  "rememberKey": {
+    "message": "Remember the key"
+  },
+  "rememberKeyHint": {
+    "message": "When off, the key lives only in memory and is gone when the browser closes: nothing goes to disk or backups."
+  },
+  "downloadFailed": {
+    "message": "Download failed: $1"
+  },
+  "secDisplay": {
+    "message": "Display"
+  },
+  "hiddenTweets": {
+    "message": "Hidden tweets"
+  },
+  "hiddenTweetsHint": {
+    "message": "Collapse leaves a thin strip with the topic and a “show” button."
+  },
+  "collapse": {
+    "message": "Collapse"
+  },
+  "hideAds": {
+    "message": "Hide ads"
+  },
+  "hideAdsHint": {
+    "message": "Promoted posts are hidden while CalmFeed is on."
+  },
+  "secTry": {
+    "message": "Try it"
+  },
+  "tryHint": {
+    "message": "Paste a tweet to see what CalmFeed would do with it."
+  },
+  "tryPlaceholder": {
+    "message": "We won the derby last night!!! What a game ⚽🔥"
+  },
+  "classify": {
+    "message": "Classify"
+  },
+  "thinking": {
+    "message": "Thinking…"
+  },
+  "verdictShows": {
+    "message": "Shows"
+  },
+  "verdictHidden": {
+    "message": "Hidden"
+  },
+  "noTopic": {
+    "message": "no topic"
+  },
+  "whyLine": {
+    "message": "topic: $1 · never-show match: $2 · topic match: $3 · professional: $4"
+  },
+  "none": {
+    "message": "none"
+  },
+  "yes": {
+    "message": "yes"
+  },
+  "no": {
+    "message": "no"
+  },
+  "errorPrefix": {
+    "message": "Error: $1"
+  },
+  "noResponse": {
+    "message": "no response"
+  },
+  "err_model_bad_key": {
+    "message": "The provider rejected the API key."
+  },
+  "err_api_rate_limit": {
+    "message": "The provider's rate limit was reached. Try again in a moment."
+  },
+  "err_model_needs_key": {
+    "message": "API key missing."
+  },
+  "err_offscreen_no_response": {
+    "message": "The AI engine did not answer."
+  },
+  "err_model_unavailable": {
+    "message": "WebGPU is not available in this browser."
+  },
+  "footerNote": {
+    "message": "CalmFeed only filters the main timeline (x.com/home). Profiles, searches and opened tweets stay as they are."
+  },
+  "madeByBefore": {
+    "message": "Made by"
+  },
+  "madeByAfter": {
+    "message": ", built in public"
+  },
+  "openSource": {
+    "message": "Open source, MIT"
+  },
+  "rateIt": {
+    "message": "Rate it on the Chrome Web Store"
+  }
+}

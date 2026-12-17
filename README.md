@@ -17,6 +17,8 @@ Or **your own API key** (BYOK), chosen in the settings: Anthropic (`claude-haiku
 - Both storage areas are restricted to the extension's own pages (`setAccessLevel`), so the script running on x.com can't read the key.
 - Permission to reach the API domain is only requested when you save a key (`optional_host_permissions`).
 
+The interface is in English and Brazilian Portuguese, following the browser's language (`_locales/`). Topics shown on the timeline follow it too, except with Gemini Nano, which only answers in English.
+
 Dia/Arc/Brave expose the Gemini Nano API but don't ship the runtime: the model process crashes on load. So CalmFeed only tries Nano when the browser identifies as "Google Chrome", and if it still fails, switches to WebLLM for that browser version.
 
 ## Install from source (developer mode)
@@ -62,6 +64,7 @@ shows the pill               relays messages, reads API keys     and cache; answ
 | `src/lib/provider-meta.js` / `providers.js` | BYOK providers and calls (Anthropic SDK; the others via OpenAI-compatible chat completions) |
 | `src/lib/settings.js` | defaults, migration of older saved values, API key storage |
 | `scripts/build.mjs` | downloads the `.wasm` files and bundles the offscreen document |
+| `src/lib/i18n.js` + `_locales/` | interface texts in English and pt-BR |
 | `scripts/package.mjs` | builds and zips the extension for the Chrome Web Store |
 | `src/options.*` | interests, strictness, engine, API key, model download and tweet test |
 | `src/popup.*` | on/off switch and tab counters |

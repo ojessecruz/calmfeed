@@ -307,7 +307,7 @@ async function status({ settings }) {
     size: model.size,
     nanoSkipped: isGoogleChrome() ? 'broken' : 'not-chrome',
   };
-  if (!(await webgpuOk())) return { ...base, state: 'unavailable', detail: 'WebGPU is not available in this browser' };
+  if (!(await webgpuOk())) return { ...base, state: 'unavailable' }; // the page shows the translated explanation
   if (web.loaded === model.id) return { ...base, state: 'ready', loaded: true };
   if (web.loading && web.loadingModel === model.id) {
     return { ...base, state: web.downloading ? 'downloading' : 'loading', progress: web.progress, text: web.text };

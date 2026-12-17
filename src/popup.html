@@ -18,7 +18,7 @@
 <body>
   <header>
     <h1>CalmFeed</h1>
-    <label class="switch" title="Turn on/off">
+    <label class="switch" data-i18n-title="toggleTitle">
       <input type="checkbox" id="enabled">
       <span></span>
     </label>
@@ -26,20 +26,20 @@
 
   <section class="row">
     <span class="dot" id="model-dot"></span>
-    <span id="model-label" class="muted">Checking the model…</span>
+    <span id="model-label" class="muted" data-i18n="checkingModel">Checking the model…</span>
   </section>
 
   <section id="stats-section">
-    <div class="faint" id="stats-title">In this tab</div>
+    <div class="faint" id="stats-title" data-i18n="inThisTab">In this tab</div>
     <div class="stats" id="stats">
-      <div><div class="stat" id="hidden">–</div><div class="muted">hidden</div></div>
-      <div><div class="stat" id="analyzed">–</div><div class="muted">analyzed</div></div>
+      <div><div class="stat" id="hidden">–</div><div class="muted" data-i18n="statHidden">hidden</div></div>
+      <div><div class="stat" id="analyzed">–</div><div class="muted" data-i18n="statAnalyzed">analyzed</div></div>
     </div>
-    <div class="muted" id="stats-empty" hidden>Open your timeline at <b>x.com/home</b> to filter it.</div>
+    <div class="muted" id="stats-empty" hidden><span data-i18n="popupEmptyBefore">Open your timeline at</span> <b>x.com/home</b> <span data-i18n="popupEmptyAfter">to filter it.</span></div>
   </section>
 
   <footer>
-    <button id="options">Interests and settings</button>
+    <button id="options" data-i18n="popupSettings">Interests and settings</button>
   </footer>
 
   <script type="module" src="popup.js"></script>

@@ -1,5 +1,8 @@
 import { getSettings } from './lib/settings.js';
 import { describe, engineStatus } from './lib/engine-status.js';
+import { localize, t } from './lib/i18n.js';
+
+localize();
 
 const $ = (id) => document.getElementById(id);
 
@@ -12,7 +15,7 @@ async function loadModel() {
   const s = await engineStatus();
   const info = describe(s);
   $('model-dot').className = `dot ${info.dot}`;
-  $('model-label').textContent = info.action ? `${info.title} · open settings` : info.title;
+  $('model-label').textContent = info.action ? t('openSettingsSuffix', info.title) : info.title;
 }
 
 async function loadStats() {
