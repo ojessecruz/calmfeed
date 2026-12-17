@@ -2,6 +2,8 @@
 
 A browser extension that filters your X timeline down to your interests with AI. By default the AI runs **on your computer** and nothing leaves the machine.
 
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/calmfeed/mblbngioopopflbdkpeokcpokaekpach)**: works in Google Chrome and other Chromium browsers (Dia, Arc, Brave, Edge).
+
 Two on-device engines, picked automatically:
 
 | Browser | Engine | Download |
@@ -17,7 +19,9 @@ Or **your own API key** (BYOK), chosen in the settings: Anthropic (`claude-haiku
 
 Dia/Arc/Brave expose the Gemini Nano API but don't ship the runtime: the model process crashes on load. So CalmFeed only tries Nano when the browser identifies as "Google Chrome", and if it still fails, switches to WebLLM for that browser version.
 
-## Install (developer mode)
+## Install from source (developer mode)
+
+For most people, the [Chrome Web Store](https://chromewebstore.google.com/detail/calmfeed/mblbngioopopflbdkpeokcpokaekpach) is the way to go. To run your own copy of the code:
 
 ```bash
 npm install

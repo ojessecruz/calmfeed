@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "CalmFeed",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Filter your X timeline down to your interests with AI: on-device (Gemini Nano or WebGPU) or with your own API key.",
   "minimum_chrome_version": "124",
   "permissions": [
